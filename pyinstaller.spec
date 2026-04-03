@@ -13,13 +13,15 @@ mlx_datas, mlx_binaries, mlx_hidden = collect_all("mlx")
 mlx_whisper_datas, mlx_whisper_binaries, mlx_whisper_hidden = collect_all("mlx_whisper")
 # evite mlx_whisper.torch_whisper qui tire torch entier dans le bundle
 mlx_whisper_hidden = [m for m in mlx_whisper_hidden if "torch_whisper" not in m]
+mlx_lm_datas, mlx_lm_binaries, mlx_lm_hidden = collect_all("mlx_lm")
 
-datas = mlx_datas + mlx_whisper_datas
-binaries = mlx_binaries + mlx_whisper_binaries
+datas = mlx_datas + mlx_whisper_datas + mlx_lm_datas
+binaries = mlx_binaries + mlx_whisper_binaries + mlx_lm_binaries
 hiddenimports = (
     collect_submodules("app")
     + mlx_hidden
     + mlx_whisper_hidden
+    + mlx_lm_hidden
     + [
         "numpy",
         "huggingface_hub",

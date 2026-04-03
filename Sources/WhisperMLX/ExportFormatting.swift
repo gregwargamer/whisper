@@ -1,8 +1,16 @@
 import Foundation
+import UniformTypeIdentifiers
 
 enum ExportFormat: String, CaseIterable, Identifiable {
     case txt, srt, vtt
     var id: String { rawValue }
+    var saveContentType: UTType {
+        switch self {
+        case .txt: .plainText
+        case .srt: UTType(filenameExtension: "srt") ?? .plainText
+        case .vtt: UTType(filenameExtension: "vtt") ?? .plainText
+        }
+    }
 }
 
 enum ExportFormatting {

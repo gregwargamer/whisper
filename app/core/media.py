@@ -34,7 +34,7 @@ def validate_input_path(path: str) -> Optional[str]:
     return None
 
 
-def prepare_audio_wav16k_mono(input_path: str) -> str:
+def prepare_audio_wav16k_mono(input_path: str, *, boost_levels: bool = False) -> str:
     validate_err = validate_input_path(input_path)
     if validate_err:
         raise ValueError(validate_err)
@@ -45,7 +45,13 @@ def prepare_audio_wav16k_mono(input_path: str) -> str:
     cmd = [
         ff, "-y", "-hide_banner", "-loglevel", "error",
         "-i", inp,
+        "-vn",
+    ]
+    if boost_levels:
+        cmd += ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11"]
+    cmd += [
         "-ac", "1", "-ar", "16000",
+        "-sample_fmt", "s16",
         "-f", "wav",
         out_path,
     ]
